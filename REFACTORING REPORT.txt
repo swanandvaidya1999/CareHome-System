@@ -1,0 +1,136 @@
+------------------------------------------------------------
+REFACTORING REPORT
+------------------------------------------------------------
+
+1. OVERVIEW
+
+During the development of the CareHome Management System, 
+multiple refactoring steps were performed to improve the structure,
+readability, and maintainability of the codebase. 
+
+Refactoring was applied progressively as the system evolved to ensure:
+   • Cleaner separation of concerns
+   • Reduction of duplicated logic
+   • More intuitive user experience (UX)
+   • Greater alignment with the MVC design pattern
+
+This report summarises the key refactoring decisions, 
+why they were made, and how they improved the project.
+
+
+2. MAJOR REFACTORING AREAS
+
+
+A. Centralization of Business Logic in `CareHomeService`
+
+Originally, some logic (e.g., adding residents, assigning shifts,
+moving residents) was handled inside individual controllers.
+This created code duplication and inconsistent data updates.
+
+ Refactoring Done:
+ - Moved all core operations into a single service class 
+   (`CareHomeService`) following the Singleton pattern.
+ - Controllers now delegate all business logic calls through
+   `CareHomeService` rather than directly modifying models.
+
+ Benefits:
+ - Centralized control and validation
+ - Easier debugging and testing
+ - Consistent business rules across all controllers
+
+
+B. Streamlined Database Persistence
+
+The initial save/load methods were complex and partially duplicated.
+
+ Refactoring Done:
+ - Unified all database interactions inside `CareHomeService.saveToDatabase()`
+   and `loadFromDatabase()`.
+ - Used PreparedStatements for all inserts to avoid SQL injection
+   and improve performance.
+ - Simplified the schema via `SchemaMigrator` for automated table creation.
+
+ Benefits:
+ - Consistent and reliable database persistence
+ - Safer, cleaner JDBC usage
+ - Easier to extend for new entities (e.g., prescriptions, logs)
+
+
+C. UI and FXML Cleanup (Nurse & Manager Dashboards)
+
+The early Nurse and Manager dashboards used plain lists and
+hard-coded layouts that were hard to maintain.
+
+ Refactoring Done:
+ - Rebuilt both dashboards using modular VBox and GridPane layouts.
+ - Introduced a dynamic “Ward Map” visualization similar across both roles.
+ - Added consistent CSS theming (theme.css) for color, padding, and spacing.
+ - Improved control naming consistency (e.g., residentList, moveButton).
+
+ Benefits:
+ - Cleaner, more intuitive visual structure
+ - Easier FXML maintenance and reuse between dashboards
+ - Consistent user experience and design language
+
+
+D. Improved Error Handling and Feedback
+
+Error handling was initially mixed between exceptions and null checks.
+
+ Refactoring Done:
+ - Introduced domain-specific exceptions (`ValidationException`, 
+   `BedVacantException`) to improve clarity.
+ - Updated controllers to catch and display errors via labels or alerts.
+ - Added color-coded feedback (red = error, green = success).
+
+ Benefits:
+ - Clear communication of user actions and issues
+ - Simplified debugging and user feedback flow
+ - Reduced silent failures
+
+
+E. Modularization of Controller Logic
+
+Some controllers were growing large and handling multiple responsibilities.
+
+ Refactoring Done:
+ - Split resident admission logic into a separate `AddResidentController`
+   linked to a dedicated dialog (add_resident_form.fxml).
+ - Simplified NurseController by reusing visualization logic
+   from ManagerController for the Ward Map.
+ - Replaced nested loops with Java Streams for clarity.
+
+ Benefits:
+ - Easier to maintain and extend controllers
+ - Reduced redundancy and complexity
+ - Improved readability through consistent patterns
+
+
+F. Logging and Auditing
+
+Action logging was inconsistent and scattered across classes.
+
+ Refactoring Done:
+ - Introduced a unified logging system through `ActionLog` entries.
+ - Every staff-related action (adding resident, administering medicine,
+   moving residents) now logs automatically via `CareHomeService.logAction()`.
+
+ Benefits:
+ - Full traceability of operations
+ - Easier debugging and audit trail for system actions
+
+
+4. CONCLUSION
+
+Refactoring has significantly improved the maintainability,
+consistency, and usability of the CareHome Management System.
+
+Key outcomes include:
+   • Cleaner and reusable architecture
+   • Consistent and safer database persistence
+   • Enhanced visual feedback for users
+   • Reduced code duplication and complexity
+   • Better alignment with software engineering best practices
+
+The refactored version now provides a robust, modular,
+and professional-grade JavaFX application ready for assessment.

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.Color?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="edu.rmit.carehome.controller.LoginController"
+           stylesheets="@theme.css"
+           style="-fx-background-color: linear-gradient(to bottom right, #f5f7fa, #c3cfe2);">
+
+    <!-- Center the login card even when resized -->
+    <children>
+        <VBox alignment="CENTER">
+            <StackPane maxWidth="500" minWidth="350" prefWidth="400">
+                <VBox spacing="20" alignment="CENTER"
+                      styleClass="login-card"
+                      StackPane.alignment="CENTER">
+                    <effect>
+                        <DropShadow color="#c0c0c0" radius="10" spread="0.1"/>
+                    </effect>
+
+                    <!--  Title  -->
+                    <Label text="CareHome Login"
+                           styleClass="login-title"/>
+
+                    <!--  Input Fields  -->
+                    <VBox spacing="10" alignment="CENTER">
+                        <TextField fx:id="staffIdField"
+                                   promptText="Staff ID"
+                                   prefWidth="260"
+                                   styleClass="input-field"/>
+                        <PasswordField fx:id="passwordField"
+                                       promptText="Password"
+                                       prefWidth="260"
+                                       styleClass="input-field"/>
+                    </VBox>
+
+                    <!--  Login Button  -->
+                    <Button text="Login"
+                            onAction="#handleLogin"
+                            prefWidth="120"
+                            styleClass="button-primary"/>
+
+                    <!--  Error Label  -->
+                    <Label fx:id="errorLabel"
+                           styleClass="error-label"
+                           wrapText="true"
+                           textAlignment="CENTER"
+                           alignment="CENTER"
+                           maxWidth="260"/>
+                </VBox>
+            </StackPane>
+        </VBox>
+    </children>
+</StackPane>

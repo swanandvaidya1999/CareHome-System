@@ -1,0 +1,303 @@
+/* ===== Global Font & Root ===== */
+.root {
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-font-size: 14px;
+    -fx-background-color: #f5f6fa;
+}
+
+/*
+   LOGIN SCREEN
+    */
+
+/* Login Card */
+.login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-padding: 30;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0.1, 0, 2);
+}
+
+/* Title */
+.login-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Text Fields */
+.input-field {
+    -fx-background-color: #f5f6fa;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #dcdde1;
+    -fx-padding: 8 10 8 10;
+}
+.input-field:focused {
+    -fx-border-color: #4e73df;
+    -fx-background-color: white;
+}
+
+/* Button - Primary */
+.button-primary {
+    -fx-background-color: #4e73df;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.button-primary:hover {
+    -fx-background-color: #375ac2;
+}
+.button-primary:pressed {
+    -fx-background-color: #2d4ba5;
+}
+
+/* Error Label (Login errors, etc.) */
+.error-label {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+
+/* Top Toolbar Header */
+.dashboard-toolbar {
+    -fx-background-color: #4e73df;
+    -fx-padding: 10;
+    -fx-spacing: 10;
+}
+.dashboard-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* Main Container Area */
+.main-container {
+    -fx-padding: 15;
+    -fx-spacing: 10;
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+}
+
+/* Tabs and Titled Panes */
+.tab-pane {
+    -fx-background-color: white;
+    -fx-padding: 10;
+}
+.titled-pane > .title {
+    -fx-background-color: #f5f6fa;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+/* Table Styling */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 5;
+}
+.table-column {
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Secondary Buttons (Save, Refresh, etc.) */
+.button-secondary {
+    -fx-background-color: #1abc9c;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+}
+.button-secondary:hover {
+    -fx-background-color: #16a085;
+}
+
+/* Disabled Buttons */
+.button:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* Status Labels */
+.status-success {
+    -fx-text-fill: #2ecc71;
+    -fx-font-weight: bold;
+}
+.status-error {
+    -fx-text-fill: #e74c3c;
+    -fx-font-weight: bold;
+}
+
+/* Section Headers */
+.section-header {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 5 0 5 0;
+}
+
+/* ScrollPane Cleanup */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Consistent ComboBoxes and Lists */
+.combo-box, .list-view {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #dcdde1;
+}
+.combo-box:focused, .list-view:focused {
+    -fx-border-color: #4e73df;
+}
+
+/* Tooltips */
+.tooltip {
+    -fx-background-color: rgba(0, 0, 0, 0.8);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-background-radius: 5;
+    -fx-padding: 5 8 5 8;
+}
+/* ===== Doctor Dashboard Enhancements ===== */
+.dashboard-toolbar {
+    -fx-background-color: #ffffff;
+    -fx-padding: 8 15;
+    -fx-border-color: #dcdde1;
+    -fx-border-width: 0 0 1 0;
+}
+
+.dashboard-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e3a59;
+}
+
+.section-header {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.section-subheader {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+}
+
+.button-secondary {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.button-secondary:hover { -fx-background-color: #5a6268; }
+
+.button-danger {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.button-danger:hover { -fx-background-color: #c0392b; }
+
+.status-success {
+    -fx-text-fill: #27ae60;
+    -fx-font-weight: bold;
+}
+
+
+/* Overall background */
+.root {
+    -fx-background-color: #f7f9fb;
+    -fx-font-family: "Segoe UI", "Arial";
+}
+
+/* Section Headers */
+.label {
+    -fx-text-fill: #1e3d59;
+}
+
+.section-header {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3d59;
+}
+
+/* ScrollPane styling for ward map */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Room Container */
+.room-box {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 10;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 6, 0, 0, 2);
+}
+
+.room-box:hover {
+    -fx-border-color: #1e88e5;
+}
+
+/* Room Title */
+.room-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3d59;
+}
+
+/* Bed Tag Base */
+.bed-tag {
+    -fx-padding: 5 10;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-font-size: 12px;
+    -fx-font-family: "Consolas";
+    -fx-font-weight: bold;
+}
+
+/* Occupied vs Vacant Colors */
+.bed-occupied {
+    -fx-background-color: #f8d7da;
+    -fx-text-fill: #721c24;
+    -fx-border-color: #f5b7b1;
+}
+
+.bed-vacant {
+    -fx-background-color: #d4edda;
+    -fx-text-fill: #155724;
+    -fx-border-color: #a9dfbf;
+}
+
+/* Hover Effects */
+.bed-tag:hover {
+    -fx-opacity: 0.9;
+    -fx-cursor: hand;
+}
+
+/* Buttons (universal theme) */
+.button {
+    -fx-background-radius: 6;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 0, 1);
+}
+
+.button:hover {
+    -fx-opacity: 0.85;
+}
+
+/* Status Label */
+#statusLabel {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.rmit.carehome.controller.ManagerController"
+            prefWidth="1000" prefHeight="700"
+            stylesheets="@theme.css"
+            style="-fx-background-color: linear-gradient(to bottom right, #f5f7fa, #c3cfe2);">
+
+    <!--  TOP TOOLBAR  -->
+    <top>
+        <ToolBar styleClass="dashboard-toolbar">
+            <Label text="Manager Dashboard" styleClass="dashboard-title" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button text="Save to DB" onAction="#handleSaveToDatabase" styleClass="button-secondary" />
+            <Button text="Load from DB" onAction="#handleLoadFromDatabase" visible="false" />
+            <Separator orientation="VERTICAL" />
+            <Button text="Logout" onAction="#handleLogout" styleClass="button-primary" />
+        </ToolBar>
+    </top>
+
+    <!-- MAIN CONTENT  -->
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" styleClass="tab-pane">
+            <tabs>
+
+                <!-- STAFF MANAGEMENT TAB -->
+                <Tab text="Staff Management">
+                    <AnchorPane>
+                        <children>
+                            <VBox spacing="15">
+                                <padding>
+                                    <Insets top="20" right="20" bottom="20" left="20" />
+                                </padding>
+
+                                <Label text="Add New Staff" styleClass="section-header" />
+
+                                <HBox spacing="15">
+                                    <TextField fx:id="staffNameField" promptText="Full Name"
+                                               prefWidth="200" styleClass="input-field" />
+                                    <TextField fx:id="staffRoleField" promptText="Role (Doctor/Nurse/Manager)"
+                                               prefWidth="200" styleClass="input-field" />
+                                    <PasswordField fx:id="staffPasswordField" promptText="Password"
+                                                   prefWidth="200" styleClass="input-field" />
+                                    <Button text="Add Staff" onAction="#handleAddStaff" styleClass="button-primary" />
+                                </HBox>
+
+                                <Label fx:id="staffMsgLabel" styleClass="status-success" />
+
+                                <Separator />
+                                <Label text="Staff List" styleClass="section-header" />
+
+                                <TableView fx:id="staffTable" prefHeight="350">
+                                    <columns>
+                                        <TableColumn fx:id="colId" text="ID" prefWidth="150" />
+                                        <TableColumn fx:id="colName" text="Name" prefWidth="300" />
+                                        <TableColumn fx:id="colRole" text="Role" prefWidth="200" />
+                                    </columns>
+                                </TableView>
+
+                                <Button text="Update Password" onAction="#handleUpdatePassword"
+                                        styleClass="button-secondary" />
+                            </VBox>
+                        </children>
+                    </AnchorPane>
+                </Tab>
+
+                <!-- SHIFT MANAGEMENT TAB -->
+                <Tab text="Shift Management">
+                    <VBox spacing="20">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20" />
+                        </padding>
+
+                        <Label text="Shift Management" styleClass="section-header" />
+                        <Separator />
+
+                        <TitledPane text="Assign Staff Shift" expanded="true">
+                            <content>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <padding>
+                                        <Insets top="10" right="10" bottom="10" left="10" />
+                                    </padding>
+                                    <Label text="Select Staff:" />
+                                    <ComboBox fx:id="staffShiftBox" prefWidth="150" />
+                                    <Label text="Date:" />
+                                    <DatePicker fx:id="shiftDatePicker" prefWidth="140" />
+                                    <Label text="Start:" />
+                                    <ComboBox fx:id="startTimeBox" prefWidth="100" />
+                                    <Label text="End:" />
+                                    <ComboBox fx:id="endTimeBox" prefWidth="100" />
+                                    <Button text="Assign Shift" onAction="#handleAssignShift" styleClass="button-primary" />
+                                </HBox>
+                            </content>
+                        </TitledPane>
+
+                        <Label fx:id="shiftMsgLabel" styleClass="status-success" />
+
+                        <TitledPane text="Staff Roster" expanded="true" VBox.vgrow="ALWAYS">
+                            <content>
+                                <VBox spacing="10">
+                                    <padding>
+                                        <Insets top="10" right="10" bottom="10" left="10" />
+                                    </padding>
+                                    <Button text="Refresh Roster" onAction="#handleViewRoster"
+                                            styleClass="button-secondary" />
+                                    <TableView fx:id="rosterTable" prefHeight="350" VBox.vgrow="ALWAYS">
+                                        <columns>
+                                            <TableColumn fx:id="colStaffName" text="Staff Name" prefWidth="180" />
+                                            <TableColumn fx:id="colStaffRole" text="Role" prefWidth="100" />
+                                            <TableColumn fx:id="colShiftDate" text="Date" prefWidth="140" />
+                                            <TableColumn fx:id="colShiftStart" text="Start" prefWidth="100" />
+                                            <TableColumn fx:id="colShiftEnd" text="End" prefWidth="100" />
+                                            <TableColumn fx:id="colShiftHours" text="Hours" prefWidth="80" />
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+
+                        <TitledPane text="Unallocated Staff" expanded="true">
+                            <content>
+                                <VBox spacing="10">
+                                    <padding>
+                                        <Insets top="10" right="10" bottom="10" left="10" />
+                                    </padding>
+                                    <Button text="Refresh List" onAction="#handleViewUnallocatedStaff"
+                                            styleClass="button-secondary" />
+                                    <TextArea fx:id="unallocatedArea" editable="false" wrapText="true"
+                                              prefHeight="200"
+                                              style="-fx-font-family:Consolas; -fx-font-size:12px;" />
+                                </VBox>
+                            </content>
+                        </TitledPane>
+                    </VBox>
+                </Tab>
+
+                <!-- ROOMS & RESIDENTS TAB -->
+                <Tab text="Rooms &amp; Residents">
+                    <SplitPane orientation="HORIZONTAL" dividerPositions="0.55">
+                        <ScrollPane fitToWidth="true" fitToHeight="true">
+                            <content>
+                                <VBox fx:id="wardContainer" spacing="15">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20" />
+                                    </padding>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15" />
+                            </padding>
+                            <Label text="Residents" styleClass="section-header" />
+                            <HBox spacing="10">
+                                <Button text="Add Resident" onAction="#handleAddResident" styleClass="button-primary" />
+                                <Button text="Refresh Residents" onAction="#handleRefreshResidents"
+                                        styleClass="button-secondary" />
+                            </HBox>
+                            <TextArea fx:id="residentArea" editable="false" wrapText="true"
+                                      prefWidth="400" prefHeight="450"
+                                      style="-fx-font-family:Consolas; -fx-font-size:12px;" />
+                        </VBox>
+                    </SplitPane>
+                </Tab>
+
+                <!-- COMPLIANCE & LOGS TAB -->
+                <Tab text="Compliance &amp; Logs">
+                    <HBox spacing="30">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20" />
+                        </padding>
+
+                        <VBox spacing="10" prefWidth="450">
+                            <TitledPane text="System Logs" expanded="true">
+                                <content>
+                                    <VBox spacing="10">
+                                        <padding>
+                                            <Insets top="10" right="10" bottom="10" left="10" />
+                                        </padding>
+                                        <Button text="View System Logs" onAction="#handleViewLogs"
+                                                styleClass="button-secondary" />
+                                        <TextArea fx:id="logArea" editable="false" wrapText="true"
+                                                  prefHeight="400"
+                                                  style="-fx-font-family:Consolas; -fx-font-size:12px;" />
+                                    </VBox>
+                                </content>
+                            </TitledPane>
+                        </VBox>
+
+                        <VBox spacing="10" prefWidth="450">
+                            <TitledPane text="Compliance Check" expanded="true">
+                                <content>
+                                    <VBox spacing="10">
+                                        <padding>
+                                            <Insets top="10" right="10" bottom="10" left="10" />
+                                        </padding>
+                                        <HBox spacing="10" alignment="CENTER_LEFT">
+                                            <Button text="Check Compliance" onAction="#handleCheckCompliance"
+                                                    styleClass="button-primary" />
+                                            <Label fx:id="complianceLabel"
+                                                   text="Press 'Check Compliance' to verify shifts"
+                                                   style="-fx-font-weight:bold; -fx-text-fill:gray;"
+                                                   wrapText="true" prefWidth="250" />
+                                        </HBox>
+                                        <Label text="Results:" styleClass="section-header" />
+                                        <TextArea fx:id="complianceArea" editable="false" wrapText="true"
+                                                  prefHeight="400"
+                                                  style="-fx-font-family:Consolas; -fx-font-size:12px;" />
+                                    </VBox>
+                                </content>
+                            </TitledPane>
+                        </VBox>
+                    </HBox>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

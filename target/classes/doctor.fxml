@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.rmit.carehome.controller.DoctorController"
+            prefWidth="1000" prefHeight="700"
+            stylesheets="@theme.css"
+            style="-fx-background-color: linear-gradient(to bottom right, #f5f7fa, #c3cfe2);">
+
+    <!--  TOP TOOLBAR -->
+    <top>
+        <ToolBar styleClass="dashboard-toolbar">
+            <Label text="Doctor Dashboard" styleClass="dashboard-title" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button text="Save to DB" onAction="#handleSaveToDatabase" styleClass="button-secondary" />
+            <Separator orientation="VERTICAL" />
+            <Button text="Logout" onAction="#handleLogout" styleClass="button-primary" />
+        </ToolBar>
+    </top>
+
+    <!--  MAIN CONTENT AREA  -->
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" styleClass="tab-pane">
+            <tabs>
+
+                <!-- PRESCRIPTIONS TAB -->
+                <Tab text="Prescriptions">
+                    <AnchorPane>
+                        <children>
+                            <VBox spacing="15">
+                                <padding>
+                                    <Insets top="20" right="20" bottom="20" left="20" />
+                                </padding>
+
+                                <!-- Section Title -->
+                                <Label text="Add Prescription" styleClass="section-header" />
+
+                                <!-- Resident selection -->
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Label text="Select Resident:" />
+                                    <ComboBox fx:id="residentCombo" prefWidth="220" />
+                                </HBox>
+
+                                <!-- Medicine input row -->
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <TextField fx:id="medicineField" promptText="Medicine name"
+                                               prefWidth="200" styleClass="input-field" />
+                                    <TextField fx:id="doseField" promptText="Dose (e.g. 500mg)"
+                                               prefWidth="150" styleClass="input-field" />
+                                    <ComboBox fx:id="timeBox" promptText="Select Time (24h)"
+                                              prefWidth="120" />
+                                    <Button text="Add Prescription"
+                                            onAction="#handleAddPrescription"
+                                            styleClass="button-primary" />
+                                </HBox>
+
+                                <Separator />
+
+                                <!-- Current Resident Prescriptions -->
+                                <Label text="Current Prescriptions (for selected resident):"
+                                       styleClass="section-subheader" />
+                                <ListView fx:id="prescriptionList"
+                                          prefHeight="250"
+                                          style="-fx-font-family:Consolas; -fx-font-size:12px;" />
+
+                                <!-- Edit / Remove Buttons -->
+                                <HBox spacing="10" alignment="CENTER_RIGHT">
+                                    <Button text="Edit Selected"
+                                            onAction="#handleEditPrescription"
+                                            styleClass="button-secondary" />
+                                    <Button text="Remove Selected"
+                                            onAction="#handleRemovePrescription"
+                                            styleClass="button-danger" />
+                                </HBox>
+
+                                <Separator />
+
+                                <!-- All Prescriptions -->
+                                <Label text="All Prescriptions (All Residents):"
+                                       styleClass="section-subheader" />
+
+                                <TableView fx:id="allPrescriptionsTable" prefHeight="250">
+                                    <columns>
+                                        <TableColumn fx:id="colResidentAll" text="Resident" prefWidth="150" />
+                                        <TableColumn fx:id="colDoctorAll" text="Doctor" prefWidth="150" />
+                                        <TableColumn fx:id="colMedicineAll" text="Medicine" prefWidth="150" />
+                                        <TableColumn fx:id="colDoseAll" text="Dose" prefWidth="120" />
+                                        <TableColumn fx:id="colTimeAll" text="Time" prefWidth="100" />
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </children>
+                    </AnchorPane>
+                </Tab>
+
+                <!-- PATIENT MANAGEMENT TAB -->
+                <Tab text="Patient Management">
+                    <AnchorPane>
+                        <children>
+                            <VBox spacing="15">
+                                <padding>
+                                    <Insets top="20" right="20" bottom="20" left="20" />
+                                </padding>
+
+                                <Label text="Admitted Patients" styleClass="section-header" />
+
+                                <TableView fx:id="patientTable" prefHeight="400">
+                                    <columns>
+                                        <TableColumn fx:id="colPatientId" text="ID" prefWidth="100" />
+                                        <TableColumn fx:id="colPatientName" text="Name" prefWidth="200" />
+                                        <TableColumn fx:id="colPatientGender" text="Gender" prefWidth="100" />
+                                        <TableColumn fx:id="colPatientRoom" text="Room" prefWidth="80" />
+                                        <TableColumn fx:id="colPatientBed" text="Bed" prefWidth="80" />
+                                    </columns>
+                                </TableView>
+
+                                <HBox alignment="CENTER_RIGHT">
+                                    <Button text="Discharge Selected Patient"
+                                            onAction="#handleDischargePatient"
+                                            styleClass="button-danger"
+                                            prefWidth="250" />
+                                </HBox>
+                            </VBox>
+                        </children>
+                    </AnchorPane>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

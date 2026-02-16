@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.rmit.carehome.controller.NurseController"
+            prefWidth="1000" prefHeight="700"
+            style="-fx-background-color: #f7f9fb;">
+
+    <children>
+        <VBox spacing="25"
+              AnchorPane.topAnchor="20"
+              AnchorPane.leftAnchor="25"
+              AnchorPane.rightAnchor="25"
+              AnchorPane.bottomAnchor="20">
+
+            <!--  HEADER  -->
+            <Label text="Nurse Dashboard"
+                   style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #1e3d59;"/>
+
+            <!--  RESIDENT LIST CARD  -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #dcdde1; -fx-border-radius: 8; -fx-background-radius: 8;">
+                <Label text="Residents in Ward:" style="-fx-font-weight: bold; -fx-font-size: 15;"/>
+                <ListView fx:id="residentList" prefHeight="180"/>
+                <HBox alignment="CENTER_RIGHT">
+                    <Button text=" Refresh Residents"
+                            onAction="#handleRefreshResidents"
+                            style="-fx-background-color: #1e88e5; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+
+            <!--  ADMINISTER MEDICINE CARD  -->
+            <VBox spacing="12" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #dcdde1; -fx-border-radius: 8; -fx-background-radius: 8;">
+                <Label text=" Administer Medicine"
+                       style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1e3d59;"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Resident:"/>
+                    <ComboBox fx:id="residentComboBox" promptText="Select resident" prefWidth="180"/>
+
+                    <Label text="Medicine:"/>
+                    <ComboBox fx:id="medicineComboBox" promptText="Select medicine" prefWidth="150"/>
+
+                    <Label text="Dose:"/>
+                    <TextField fx:id="doseField" promptText="e.g. 500mg" prefWidth="120"/>
+
+                    <Button fx:id="administerButton"
+                            text=" Administer"
+                            onAction="#handleAdministerMedicine"
+                            style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+
+            <!--  MOVE RESIDENT + WARD MAP CARD  -->
+            <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #dcdde1; -fx-border-radius: 8; -fx-background-radius: 8;">
+                <Label text=" Move Resident"
+                       style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1e3d59;"/>
+
+                <!-- Room & Bed Selection -->
+                <HBox spacing="25" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="From Room:"/>
+                        <ComboBox fx:id="fromRoomCombo" promptText="Select room" prefWidth="120"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="From Bed:"/>
+                        <ComboBox fx:id="fromBedCombo" promptText="Select bed" prefWidth="100"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="To Room:"/>
+                        <ComboBox fx:id="toRoomCombo" promptText="Select room" prefWidth="120"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="To Bed:"/>
+                        <ComboBox fx:id="toBedCombo" promptText="Select bed" prefWidth="100"/>
+                    </VBox>
+
+                    <Button fx:id="moveButton"
+                            text="➡ Move"
+                            onAction="#handleMoveResident"
+                            style="-fx-background-color: #0277bd; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+
+                <!-- WARD MAP DISPLAY -->
+                <VBox spacing="10" style="-fx-background-color: #fafafa; -fx-padding: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 8;">
+                    <Label text=" Ward Map (Live View)"
+                           style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #1e3d59;"/>
+
+                    <ScrollPane fitToWidth="true" fitToHeight="true" prefHeight="230"
+                                style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                        <content>
+                            <VBox fx:id="wardContainer" spacing="12">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </VBox>
+            </VBox>
+
+            <!-- ================= STATUS & ACTIONS ================= -->
+            <VBox spacing="8" alignment="CENTER_RIGHT">
+                <Label fx:id="statusLabel"
+                       wrapText="true"
+                       maxWidth="Infinity"
+                       style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: red;"/>
+
+                <HBox spacing="15" alignment="CENTER_RIGHT">
+                    <Button text=" Save to DB"
+                            prefWidth="140"
+                            onAction="#handleSaveToDatabase"
+                            style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button text=" Logout"
+                            prefWidth="100"
+                            onAction="#handleLogout"
+                            style="-fx-background-color: #c62828; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </children>
+</AnchorPane>

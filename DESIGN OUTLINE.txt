@@ -1,0 +1,117 @@
+------------------------------------------------------------
+DESIGN AND DESIGN DECISIONS OUTLINE
+------------------------------------------------------------
+
+1. OVERVIEW
+
+The CareHome Management System is designed using the
+Model–View–Controller (MVC) architecture pattern. This structure
+separates the core business logic, data models, and graphical
+user interface (GUI) into distinct layers to improve maintainability,
+scalability, and readability.
+
+The application supports three main user roles:
+   • Manager – manages staff, shifts, and residents
+   • Doctor  – manages prescriptions and medical logs
+   • Nurse   – administers medication and monitors residents
+
+Each user has a dedicated dashboard with role-specific
+features implemented through separate controllers and FXML views.
+
+
+2. ARCHITECTURE STRUCTURE
+
+• MODEL  (edu.rmit.carehome.model)
+  - Contains all core domain classes representing real-world entities:
+    Ward, Room, Bed, Resident, Staff, Nurse, Doctor, Manager, Shift,
+    Prescription, AdministrationRecord, ActionLog, and Gender.
+  - Models are kept independent of the UI and contain data plus
+    simple validation logic.
+
+• SERVICE  (edu.rmit.carehome.service)
+  - Centralized service layer (`CareHomeService`) acts as a singleton
+    that manages all operations across models.
+  - Responsible for:
+       ▪ Database persistence (save/load)
+       ▪ Data initialization and caching
+       ▪ Managing shifts, residents, prescriptions, and logs
+  - Provides controlled access for all controllers and enforces business rules.
+
+• CONTROLLER  (edu.rmit.carehome.controller)
+  - Contains JavaFX controller classes for each dashboard and feature:
+       ▪ LoginController
+       ▪ ManagerController
+       ▪ DoctorController
+       ▪ NurseController
+  - Each controller handles user interaction, input validation, and
+    event-driven actions from the GUI.
+  - Controllers communicate with the service layer, never directly
+    with the database or models.
+
+• DATABASE  (edu.rmit.carehome.db)
+  - SQLite database (carehome.db) used for persistence.
+  - Schema created and managed via `SchemaMigrator`.
+  - JDBC-based access with prepared statements for safety.
+  - Automatically saves all entities and relationships using the
+    `CareHomeService.saveToDatabase()` method.
+
+• VIEW  (src/main/resources/)
+  - FXML files define the layout for each role:
+       login.fxml, manager.fxml, doctor.fxml, nurse.fxml, add_resident_form.fxml
+  - CSS theming handled in `theme.css` for consistent color and layout.
+  - The interface uses JavaFX components such as VBox, HBox,
+    GridPane, FlowPane, ComboBox, and ScrollPane for responsiveness.
+
+
+3. DESIGN DECISIONS
+
+
+• MVC Pattern:
+  - Chosen to ensure a clean separation between data logic and UI logic.
+  - Simplifies testing and allows independent modification of UI and service layers.
+
+• Singleton Service:
+  - `CareHomeService` is implemented as a singleton to provide
+    consistent shared access to data models throughout the system.
+
+• Data Persistence:
+  - SQLite was chosen as a lightweight embedded database to
+    simplify deployment without requiring an external server.
+  - Data automatically loads from and saves to `carehome.db`.
+
+• JavaFX:
+  - Selected for its modern UI capabilities and integration with FXML.
+  - Provides modular, responsive, and styled interfaces.
+
+• Exception Handling:
+  - Custom exceptions such as `ValidationException` and
+    `BedVacantException` improve clarity of error feedback.
+  - Errors are communicated to users through labels or alert dialogs.
+
+• Dynamic Visualization:
+  - Manager and Nurse dashboards include a real-time “Ward Map”
+    view built dynamically in JavaFX using GridPane and StackPane.
+  - Beds are color-coded (blue/red/white) to indicate occupancy and gender.
+
+• Logging:
+  - All significant actions (e.g., adding staff, administering medicine,
+    moving residents) are recorded in `ActionLog`.
+  - Improves traceability and accountability.
+
+
+4. DESIGN PRINCIPLES FOLLOWED
+
+• Encapsulation – all data is private with accessor methods.
+• Single Responsibility – each class serves one purpose.
+• Open/Closed Principle – new features can be added via extensions.
+• DRY (Don’t Repeat Yourself) – common logic centralized in services.
+• Consistent Naming – packages and FXML controllers are clearly mapped.
+• User Experience – simple layouts with clear feedback, colors, and tooltips.
+
+5. SUMMARY
+
+This design provides a maintainable and modular foundation
+for managing operations in a simulated care home environment.
+By applying the MVC pattern, exception handling, and SQLite
+persistence, the system ensures clarity, flexibility, and reliability
+for multiple user roles and workflows.
